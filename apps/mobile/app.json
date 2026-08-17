@@ -1,0 +1,1 @@
+{"expo":{"name":"Field Ops Worker","slug":"field-ops-worker","version":"1.0.0","orientation":"portrait","userInterfaceStyle":"light","scheme":"fieldops","ios":{"supportsTablet":true,"bundleIdentifier":"com.fieldops.worker"},"android":{"package":"com.fieldops.worker","adaptiveIcon":{"backgroundColor":"#102a43"}}}}

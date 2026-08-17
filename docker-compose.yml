@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: fieldops
+      POSTGRES_PASSWORD: fieldops
+      POSTGRES_DB: fieldops
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fieldops"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+    volumes: [fieldops-data:/var/lib/postgresql/data]
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment:
+      DATABASE_URL: postgres://fieldops:fieldops@db:5432/fieldops
+      PORT: 4000
+      WEB_ORIGIN: http://localhost:3000
+    ports: ["4000:4000"]
+    depends_on:
+      db: {condition: service_healthy}
+volumes:
+  fieldops-data:

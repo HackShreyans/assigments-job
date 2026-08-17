@@ -1,0 +1,3 @@
+import "./styles.css";
+export const metadata={title:"Fieldflow · Operations",description:"Field operations command center"};
+export default function Layout({children}:{children:React.ReactNode}){return <html lang="en"><body><header className="app-header"><a className="brand" href="/"><span className="brand-mark">F</span><span>fieldflow</span></a><nav><a className="active" href="/">Operations</a><a href="#workers">Workers</a><a href="#reports">Reports</a></nav><div className="header-actions"><button aria-label="Notifications">♢<i/></button><span className="user-avatar">DM</span><div><strong>Dispatch Manager</strong><small>Operations</small></div></div></header>{children}</body></html>}
